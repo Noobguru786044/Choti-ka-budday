@@ -1,0 +1,268 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:linear-gradient(
+        135deg,
+        #141E30,
+        #243B55
+    );
+
+    min-height:100vh;
+    overflow-x:hidden;
+    color:white;
+}
+
+.container{
+    text-align:center;
+    padding:40px 20px;
+}
+
+h1{
+    font-size:clamp(2rem,6vw,4rem);
+    margin-bottom:20px;
+}
+
+.tagline{
+    font-size:1.2rem;
+    margin-bottom:40px;
+}
+
+.cake-wrapper{
+    perspective:1000px;
+    margin-bottom:30px;
+}
+
+.cake{
+    width:200px;
+    height:200px;
+    margin:auto;
+    transform-style:preserve-3d;
+    animation:spin 6s linear infinite;
+}
+
+.face{
+    font-size:140px;
+}
+
+@keyframes spin{
+    from{
+        transform:rotateY(0deg);
+    }
+    to{
+        transform:rotateY(360deg);
+    }
+}
+
+.button-group{
+    margin:20px 0;
+}
+
+button{
+    padding:12px 25px;
+    margin:10px;
+    border:none;
+    border-radius:40px;
+    cursor:pointer;
+    background:#ffcc00;
+    font-size:16px;
+    font-weight:bold;
+}
+
+button:hover{
+    transform:scale(1.08);
+}
+
+.hidden{
+    display:none;
+}
+
+#gameArea{
+    margin-top:30px;
+}
+
+.mine-grid{
+    display:grid;
+    grid-template-columns:repeat(5,60px);
+    gap:10px;
+    justify-content:center;
+    margin-top:20px;
+}
+
+.mine-cell{
+    width:60px;
+    height:60px;
+    background:rgba(255,255,255,0.15);
+    border-radius:12px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    cursor:pointer;
+    font-size:22px;
+}
+
+.achievements{
+    margin-top:50px;
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.card{
+    width:240px;
+    padding:20px;
+    background:rgba(255,255,255,0.1);
+    border-radius:15px;
+    backdrop-filter:blur(8px);
+    transition:.5s;
+}
+
+.card:hover{
+    transform:
+        rotateY(20deg)
+        rotateX(10deg)
+        scale(1.05);
+}
+
+.stars{
+    position:fixed;
+    inset:0;
+    overflow:hidden;
+    pointer-events:none;
+}
+
+.star{
+    position:absolute;
+    width:3px;
+    height:3px;
+    background:white;
+    border-radius:50%;
+    animation:twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle{
+    from{opacity:.3;}
+    to{opacity:1;}
+}
+
+.balloon{
+    position:fixed;
+    bottom:-100px;
+    font-size:35px;
+    animation:rise linear infinite;
+}
+
+@keyframes rise{
+    from{
+        transform:translateY(0);
+    }
+    to{
+        transform:translateY(-120vh);
+    }
+}
+
+#fortuneResult{
+    margin-top:20px;
+    font-size:1.2rem;
+}
+
+/* ==========================
+   POPUP
+========================== */
+
+.popup-overlay{
+
+    position:fixed;
+    inset:0;
+
+    background:rgba(0,0,0,0.75);
+
+    display:none;
+
+    justify-content:center;
+    align-items:center;
+
+    z-index:9999;
+}
+
+.popup-box{
+
+    position:relative;
+
+    width:min(90%,500px);
+
+    background:linear-gradient(
+        135deg,
+        #1d3557,
+        #457b9d
+    );
+
+    padding:30px;
+
+    border-radius:20px;
+
+    text-align:center;
+
+    color:white;
+
+    box-shadow:
+    0 0 30px rgba(255,255,255,0.2);
+
+    animation:popupAppear .3s ease;
+}
+
+@keyframes popupAppear{
+
+    from{
+        transform:scale(.8);
+        opacity:0;
+    }
+
+    to{
+        transform:scale(1);
+        opacity:1;
+    }
+}
+
+.close-popup{
+
+    position:absolute;
+
+    top:10px;
+    right:10px;
+
+    width:35px;
+    height:35px;
+
+    border:none;
+
+    border-radius:50%;
+
+    cursor:pointer;
+
+    background:#ff4d6d;
+
+    color:white;
+
+    font-size:16px;
+    font-weight:bold;
+}
+
+.close-popup:hover{
+
+    transform:scale(1.1);
+}
+
+#popupMessage{
+
+    margin-top:15px;
+
+    font-size:1.2rem;
+
+    line-height:1.6;
+}

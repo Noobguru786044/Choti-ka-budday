@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Happy Birthday Choti 🎂</title>
+
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="stars" id="stars"></div>
+
+<div class="container">
+
+    <h1>
+        🎉 HAPPY BIRTHDAY RASHI 🎉
+    </h1>
+
+    <p class="tagline">
+        Congratulations!
+        Ek saal, Maut ke aur kareeb ho gyi Choti.
+        🏆
+    </p>
+
+    <div class="cake-wrapper">
+        <div class="cake">
+            <div class="face">🎂</div>
+        </div>
+    </div>
+
+    <div class="button-group">
+
+        <button onclick="openGameHub()">
+            🎮 Start Birthday Chaos
+        </button>
+
+    </div>
+
+    <div id="gameHub" class="hidden">
+
+        <h2>
+            Choose Your Birthday Adventure
+        </h2>
+
+        <button onclick="showMinesweeper()">
+            💣 Minefield of Destiny
+        </button>
+
+        <button onclick="showFortuneGame()">
+            🔮 Birthday Fortune
+        </button>
+
+    </div>
+
+    <div id="gameArea"></div>
+
+    <div class="achievements">
+
+        <div class="card">
+            🥇 Achievement Unlocked:
+            Professional Snack Destroyer
+        </div>
+
+        <div class="card">
+            🥈 Achievement Unlocked:
+            Master of Random Conversations
+        </div>
+
+        <div class="card">
+            🥉 Achievement Unlocked:
+            Certified Birthday Human
+        </div>
+
+    </div>
+
+</div>
+
+
+<div id="popupOverlay" class="popup-overlay">
+
+    <div class="popup-box">
+
+        <button
+        class="close-popup"
+        onclick="closePopup()">
+            ✖
+        </button>
+
+        <h2>💥 Birthday Bomb!</h2>
+
+        <p id="popupMessage"></p>
+
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
